@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teerfreepanelo19.github.io/indexzh-i-game-com-cn/sitemap.xml
