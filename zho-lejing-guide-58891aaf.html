@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐竞体育 · 介绍与说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+        }
+
+        body {
+            background: #f8f6f2;
+            color: #2c2b28;
+            line-height: 1.7;
+            padding: 0 1.2rem;
+        }
+
+        .page {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 2rem 0 4rem 0;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 3.2rem 0 2.8rem 0;
+            border-bottom: 1px solid #e6e2d9;
+            margin-bottom: 2.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 450;
+            letter-spacing: -0.02em;
+            color: #1f2b38;
+        }
+
+        .hero h1 small {
+            font-weight: 350;
+            font-size: 1.2rem;
+            color: #706d66;
+            margin-left: 0.6rem;
+        }
+
+        .hero p {
+            margin-top: 1.2rem;
+            font-size: 1.15rem;
+            color: #4c4a44;
+            max-width: 66ch;
+        }
+
+        .hero .muted-note {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: #edeae3;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: #4d4a43;
+        }
+
+        /* ===== 段落卡片 ===== */
+        .section-card {
+            background: #fffffffa;
+            border: 1px solid #e3dfd6;
+            border-radius: 18px;
+            padding: 2rem 2.2rem;
+            margin: 2.2rem 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+        }
+
+        .section-card h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            border-left: 4px solid #b7ab97;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #2f3b46;
+        }
+
+        .section-card p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .section-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .inset-quote {
+            background: #f2efe9;
+            padding: 1.2rem 1.8rem;
+            border-radius: 14px;
+            margin: 1.5rem 0 0.8rem 0;
+            font-size: 0.98rem;
+            color: #40403a;
+            border-left: 5px solid #c6b9a6;
+            quotes: "“" "”" "‘" "’";
+        }
+
+        .inset-quote::before {
+            content: "“";
+            font-size: 1.6rem;
+            line-height: 0.1;
+            vertical-align: -0.3rem;
+            margin-right: 0.2rem;
+            color: #8d8579;
+        }
+
+        .inset-quote::after {
+            content: "”";
+            font-size: 1.6rem;
+            line-height: 0.1;
+            vertical-align: -0.3rem;
+            margin-left: 0.2rem;
+            color: #8d8579;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.2rem;
+            margin: 1.4rem 0 0.4rem 0;
+        }
+
+        .feature-item {
+            background: #f5f2eb;
+            padding: 0.8rem 1rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            text-align: center;
+            color: #2f3b3f;
+            border: 1px solid #ddd8ce;
+        }
+
+        /* ===== FAQ 摘要 ===== */
+        .faq-summary {
+            background: #f0ede5;
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .faq-summary h3 {
+            font-weight: 400;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3a47;
+        }
+
+        .faq-row {
+            padding: 0.7rem 0;
+            border-bottom: 1px dashed #d5cfc3;
+        }
+
+        .faq-row:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 440;
+            color: #2f363d;
+        }
+
+        .faq-a {
+            color: #50504a;
+            margin-top: 0.2rem;
+            padding-left: 0.4rem;
+        }
+
+        /* ===== 底部 ===== */
+        .footer-links {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0dbd0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .footer-links .text-muted {
+            color: #6e6a62;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #384a59;
+            text-decoration: none;
+            border-bottom: 1px dotted #b7ae9e;
+        }
+
+        .footer-links a:hover {
+            border-bottom: 1px solid #384a59;
+        }
+
+        .inline-link {
+            color: #384a59;
+            text-decoration: none;
+            border-bottom: 1px dotted #b7ae9e;
+        }
+
+        .inline-link:hover {
+            border-bottom: 1px solid #384a59;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 600px) {
+            body {
+                padding: 0 0.8rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero h1 small {
+                display: block;
+                margin-left: 0;
+                margin-top: 0.4rem;
+            }
+            .section-card {
+                padding: 1.5rem 1.2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .faq-summary {
+                padding: 1.2rem 1.2rem;
+            }
+            .footer-links {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>
+            乐竞体育
+            <small>—— 介绍与站点说明</small>
+        </h1>
+        <p>
+            作为涉及体育竞技与电子竞技领域的平台，<a href="https://zho-lejing.com" class="inline-link">乐竞体育</a>
+            致力于为参与者提供清晰、稳定的信息环境。以下从基础背景、功能特点以及常见疑问几个方面做简明介绍，帮助新访客快速了解这个站点的定位。
+        </p>
+        <span class="muted-note">更新于 2025 · 内容说明页</span>
+    </div>
+
+    <!-- 优势区 / 特点 -->
+    <div class="section-card">
+        <h2>站点特点与优势</h2>
+        <p>
+            在众多竞技类平台中，<a href="https://zho-lejing.com" class="inline-link">乐竞体育</a>
+            所呈现的内容更倾向于回归竞技本身——无论是传统体育赛事的资讯整合，还是电子竞技项目的动态跟踪，其页面结构都保持相对简洁的浏览节奏，减少无关信息的干扰。
+        </p>
+        <div class="feature-grid">
+            <span class="feature-item">信息分类清晰</span>
+            <span class="feature-item">赛事动态整合</span>
+            <span class="feature-item">界面文本克制</span>
+            <span class="feature-item">导航直观</span>
+        </div>
+        <div class="inset-quote">
+            从实际使用体验来看，平台并未采用夸张的推送策略，而是让用户自主选择感兴趣的内容板块。这种相对克制的设计思路，在如今信息密集的网络环境中，反而显得可贵。
+        </div>
+        <p>
+            另外，站点对移动端浏览做了适应性调整，菜单层级不深，查找赛事或资讯时不会陷入多层跳转。对于习惯快速获取竞技类信息的用户来说，这样的节奏是友好的。
+        </p>
+    </div>
+
+    <!-- 说明区 / 可信角度 -->
+    <div class="section-card">
+        <h2>可信度与内容说明</h2>
+        <p>
+            任何一个竞技类平台，其可信度首先取决于信息的来源与更新频率。<a href="https://zho-lejing.com" class="inline-link">乐竞体育</a>
+            在页面底部提供了基本的联络与版权信息，内容更新也保持了一定周期。不过，任何平台都无法保证每一条资讯的绝对完整，建议用户结合多个信息源交叉参考。
+        </p>
+        <p>
+            此外，平台并未设置诱导性的弹窗或强制注册入口，浏览门槛较低。对于只想了解赛事结果或赛程安排的访客，可以直接阅读页面内容，无需提交个人信息。这种设计在一定程度上体现了对用户边界的尊重。
+        </p>
+        <p>
+            从长期运营的角度看，一个平台的价值更多体现在内容质量与维护透明度上。目前乐竞体育的页面没有出现明显的陈旧信息堆积，板块划分也比较稳定，这是值得肯定的细节。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <h3>常见疑问摘要</h3>
+        <div class="faq-row">
+            <div class="faq-q">Q：网站主要提供哪类信息？</div>
+            <div class="faq-a">A：主要围绕体育赛事与电子竞技项目，包括赛程、结果、动态资讯等。具体分类可在首页导航中查看。</div>
+        </div>
+        <div class="faq-row">
+            <div class="faq-q">Q：是否需要注册账号才能浏览？</div>
+            <div class="faq-a">A：目前大部分内容可直接浏览，无需注册。部分互动功能或个性化设置可能需要账号，但资讯阅读不受限制。</div>
+        </div>
+        <div class="faq-row">
+            <div class="faq-q">Q：信息更新频率如何？</div>
+            <div class="faq-a">A：主要赛事期间更新较频繁，非赛季期间会保持基础信息维护。建议以站内实际显示时间为准。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接 -->
+    <div class="footer-links">
+        <span class="text-muted">© 乐竞体育 · 介绍页</span>
+        <span>
+            了解更多：
+            <a href="https://zho-lejing.com">乐竞体育</a>
+            <span style="color:#8d877c; margin:0 0.3rem;">·</span>
+            <span class="text-muted">内容概述</span>
+        </span>
+    </div>
+
+</div>
+</body>
+</html>
